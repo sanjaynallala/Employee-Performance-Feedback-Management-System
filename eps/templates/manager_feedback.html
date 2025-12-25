@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feedback-form {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #cc33ff;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #9933ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #8000cc;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: white;
+            background-color: #6666ff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        a:hover {
+            background-color: #4d4dff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="feedback-form">
+    <h2>Manager Feedback Form</h2>
+
+    <form method="post" action="/manager_feedback/{{ manager }}">
+        <label>Select Employee:</label>
+        <select name="emp_id" required>
+            {% for emp in employees %}
+                <option value="{{ emp['id'] }}">{{ emp['name'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Work Quality (1–5):</label>
+        <input type="number" name="work" min="1" max="5" required>
+
+        <label>Communication (1–5):</label>
+        <input type="number" name="communication" min="1" max="5" required>
+
+        <label>Punctuality (1–5):</label>
+        <input type="number" name="punctuality" min="1" max="5" required>
+
+        <label>Comments:</label>
+        <textarea name="comments" rows="4"></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <a href="/manager/{{ manager }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

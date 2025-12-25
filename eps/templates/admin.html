@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #c6ffdd, #fbd786, #f7797d);
+            padding: 30px;
+            margin: 0;
+        }
+
+        .dashboard {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h2 {
+            color: #006600;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #009900;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #006600;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #00cc00;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ccffcc;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #006600;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        a:hover {
+            background-color: #004d00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h2>Welcome, {{ name }}</h2>
+
+    <h3>Employee Performance Report:</h3>
+    {% if data %}
+        <table>
+            <tr>
+                <th>Employee Name</th>
+                <th>Average Score</th>
+            </tr>
+            {% for d in data %}
+            <tr>
+                <td>{{ d['name'] }}</td>
+                <td>{% if d['avg_score'] %}{{ d['avg_score'] }}{% else %}-{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No performance data yet.</p>
+    {% endif %}
+
+    <a href="/">Logout</a>
+</div>
+
+</body>
+</html>

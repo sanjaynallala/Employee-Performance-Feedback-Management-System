@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            padding: 30px;
+            margin: 0;
+        }
+
+        .dashboard {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #ff6600;
+            margin-top: 20px;
+        }
+
+        p, li {
+            font-size: 16px;
+            color: #444;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff6600;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        a:hover {
+            background-color: #cc5200;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h2>Welcome, {{ name }}</h2>
+
+    <h3>Your Performance Score:</h3>
+    {% if performance %}
+        <p>Average Score: {{ performance['avg_score'] }}</p>
+    {% else %}
+        <p>No performance data yet.</p>
+    {% endif %}
+
+    <h3>Feedbacks:</h3>
+    {% if feedbacks %}
+        <ul>
+        {% for f in feedbacks %}
+            <li>Work: {{ f['work'] }}, Communication: {{ f['communication'] }}, Punctuality: {{ f['punctuality'] }}, Comments: {{ f['comments'] }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No feedback received yet.</p>
+    {% endif %}
+
+    <a href="/">Logout</a>
+</div>
+
+</body>
+</html>

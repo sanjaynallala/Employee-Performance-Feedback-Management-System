@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+            padding: 30px;
+            margin: 0;
+        }
+
+        .dashboard {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h2 {
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #0066cc;
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        a {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 6px 12px;
+            background-color: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        a:hover {
+            background-color: #004c99;
+        }
+
+        .logout {
+            margin-top: 20px;
+            display: inline-block;
+            background-color: #cc0000;
+            padding: 10px 20px;
+        }
+
+        .logout:hover {
+            background-color: #990000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h2>Welcome, {{ name }}</h2>
+
+    <h3>Give Feedback to Employees:</h3>
+    <ul>
+        {% for emp in employees %}
+            <li>{{ emp['name'] }} - <a href="/manager_feedback/{{ name }}">Give Feedback</a></li>
+        {% endfor %}
+    </ul>
+
+    <a class="logout" href="/">Logout</a>
+</div>
+
+</body>
+</html>
